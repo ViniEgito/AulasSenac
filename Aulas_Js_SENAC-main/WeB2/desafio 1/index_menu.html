@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Principal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        h1 {
+            color: #333;
+        }
+        .button {
+            margin: 10px;
+            padding: 10px 20px;
+            background-color: #2134dd;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .button:hover {
+            background-color: #0e38c0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Olá, seja bem-vindo, <span id="userName"></span>!</h1>
+    <div id="buttonsContainer"></div>
+
+    <script>
+        // Recupera os dados do usuário do localStorage
+        const usuario = JSON.parse(localStorage.getItem('usuarioCadastrado'));
+        document.getElementById('userName').textContent = usuario ? usuario.nome : 'Usuário';
+
+        // Cria os botões para os exercícios
+        const buttonsContainer = document.getElementById('buttonsContainer');
+        for (let i = 1; i <= 10; i++) {
+            const button = document.createElement('button');
+            button.className = 'button';
+            button.textContent = `Exercício ${i}`;
+            button.onclick = () => {
+                window.location.href = `exercicio${i}.html`;
+            };
+            buttonsContainer.appendChild(button);
+        }
+    </script>
+</body>
+</html>
